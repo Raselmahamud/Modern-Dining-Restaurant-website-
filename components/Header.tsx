@@ -19,6 +19,8 @@ const Header: React.FC<HeaderProps> = ({ cartCount, onOpenCart, onOpenBooking })
     { name: 'Home', path: '/' },
     { name: 'Menu', path: '/menu' },
     { name: 'Services', path: '/services' },
+    { name: 'About Us', path: '/about' },
+    { name: 'Blog', path: '/blog' },
   ];
 
   const handleProfileClick = () => {
@@ -43,7 +45,7 @@ const Header: React.FC<HeaderProps> = ({ cartCount, onOpenCart, onOpenBooking })
           </div>
 
           {/* Desktop Nav */}
-          <nav className="hidden md:flex space-x-8">
+          <nav className="hidden md:flex space-x-6 lg:space-x-8">
             {navLinks.map((link) => (
               <Link
                 key={link.name}
@@ -58,13 +60,13 @@ const Header: React.FC<HeaderProps> = ({ cartCount, onOpenCart, onOpenBooking })
           </nav>
 
           {/* Right Actions */}
-          <div className="hidden md:flex items-center space-x-6">
+          <div className="hidden md:flex items-center space-x-4 lg:space-x-6">
             <button
               onClick={onOpenBooking}
               className="flex items-center gap-2 text-sm font-semibold text-gray-700 hover:text-primary transition-colors"
             >
               <Calendar size={18} />
-              <span>Book Table</span>
+              <span className="hidden lg:inline">Book Table</span>
             </button>
             <button
               onClick={onOpenCart}
@@ -125,8 +127,8 @@ const Header: React.FC<HeaderProps> = ({ cartCount, onOpenCart, onOpenBooking })
 
       {/* Mobile Menu Dropdown */}
       {isMobileMenuOpen && (
-        <div className="md:hidden bg-white border-t border-gray-100 h-screen">
-          <div className="px-4 pt-4 pb-3 space-y-2">
+        <div className="md:hidden bg-white border-t border-gray-100 h-screen overflow-y-auto">
+          <div className="px-4 pt-4 pb-20 space-y-2">
             
             {/* Mobile User Profile Section */}
             <div 

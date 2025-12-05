@@ -17,6 +17,54 @@ const DRINK_SIZES = [
   { name: 'Large (500ml)', price: 2.00 }
 ];
 
+export const BLOG_POSTS = [
+    {
+        id: 1,
+        title: "The Secret Behind Our Signature Butter Chicken",
+        excerpt: "Discover the history and the special blend of spices that makes our Butter Chicken a favorite among thousands.",
+        date: "Oct 12, 2023",
+        author: "Chef Arjun",
+        category: "Recipes",
+        image: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?q=80&w=2070&auto=format&fit=crop"
+    },
+    {
+        id: 2,
+        title: "5 Spices You Need in Your Indian Pantry",
+        excerpt: "Want to cook authentic Indian food at home? Here are the essential spices you absolutely cannot do without.",
+        date: "Sep 28, 2023",
+        author: "Priya Sharma",
+        category: "Tips & Tricks",
+        image: "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?q=80&w=2070&auto=format&fit=crop"
+    },
+    {
+        id: 3,
+        title: "The Art of Pairing Wine with Spicy Curries",
+        excerpt: "Spicy food is notoriously hard to pair with wine. Here is our guide to finding the perfect balance.",
+        date: "Sep 15, 2023",
+        author: "Sommelier Mark",
+        category: "Guides",
+        image: "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?q=80&w=2070&auto=format&fit=crop"
+    },
+    {
+        id: 4,
+        title: "Diwali Special: Sweet Treats Explained",
+        excerpt: "Explore the variety of traditional sweets prepared during the festival of lights and their significance.",
+        date: "Nov 01, 2023",
+        author: "Chef Arjun",
+        category: "Culture",
+        image: "https://images.unsplash.com/photo-1576618148400-f54bed99fcf8?q=80&w=2080&auto=format&fit=crop"
+    },
+    {
+        id: 5,
+        title: "Why We Use Clay Ovens (Tandoor)",
+        excerpt: "The science and tradition behind the smoky flavor of our naans and kebabs.",
+        date: "Aug 20, 2023",
+        author: "Team Swaad",
+        category: "Behind the Scenes",
+        image: "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?q=80&w=2069&auto=format&fit=crop"
+    }
+];
+
 export const MENU_ITEMS: MenuItem[] = [
   // Starters
   {

@@ -1,18 +1,22 @@
 import React, { useState } from 'react';
 import { Category, MenuItem } from '../types';
 import { MENU_ITEMS } from '../constants';
-import { Star, Plus, Flame } from 'lucide-react';
+import { Star, Plus, Flame, TrendingUp } from 'lucide-react';
 
 interface MenuSectionProps {
   onItemClick: (item: MenuItem) => void;
 }
 
 const MenuSection: React.FC<MenuSectionProps> = ({ onItemClick }) => {
-  const [activeCategory, setActiveCategory] = useState<Category | 'All'>('All');
+  const [activeCategory, setActiveCategory] = useState<Category | 'All' | 'Popular'>('All');
 
   const filteredItems = activeCategory === 'All'
     ? MENU_ITEMS
-    : MENU_ITEMS.filter(item => item.category === activeCategory);
+    : activeCategory === 'Popular'
+        ? MENU_ITEMS.filter(item => item.rating > 4.7)
+        : MENU_ITEMS.filter(item => item.category === activeCategory);
+
+  const categories = ['All', 'Popular', ...Object.values(Category)];
 
   return (
     <section id="menu" className="py-20 bg-gray-50">
@@ -29,16 +33,17 @@ const MenuSection: React.FC<MenuSectionProps> = ({ onItemClick }) => {
 
         {/* Category Filter */}
         <div className="flex flex-wrap justify-center gap-4 mb-12">
-          {['All', ...Object.values(Category)].map((cat) => (
+          {categories.map((cat) => (
             <button
               key={cat}
-              onClick={() => setActiveCategory(cat as Category | 'All')}
-              className={`px-6 py-2 rounded-full text-sm font-medium transition-all duration-200 ${
+              onClick={() => setActiveCategory(cat as Category | 'All' | 'Popular')}
+              className={`px-6 py-2 rounded-full text-sm font-medium transition-all duration-200 flex items-center gap-2 ${
                 activeCategory === cat
                   ? 'bg-primary text-white shadow-md transform scale-105'
                   : 'bg-white text-gray-600 hover:bg-gray-100 border border-gray-200'
               }`}
             >
+              {cat === 'Popular' && <TrendingUp size={16} />}
               {cat}
             </button>
           ))}
@@ -63,6 +68,11 @@ const MenuSection: React.FC<MenuSectionProps> = ({ onItemClick }) => {
                         <Flame size={12} className="fill-current" />
                         {item.spicyLevel === 1 ? 'Mild' : item.spicyLevel === 2 ? 'Medium' : 'Hot'}
                     </div>
+                )}
+                {item.rating > 4.8 && (
+                   <div className="absolute bottom-4 left-4 bg-amber-500/90 backdrop-blur-sm px-2 py-1 rounded-lg flex items-center gap-1 text-xs font-bold text-white shadow-sm">
+                      <TrendingUp size={12} /> Bestseller
+                   </div>
                 )}
               </div>
               <div className="p-6 flex flex-col flex-1">

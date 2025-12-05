@@ -12,8 +12,35 @@ import ProductModal from './components/ProductModal';
 import CheckoutPage from './components/CheckoutPage';
 import LoginPage from './components/LoginPage';
 import ProfilePage from './components/ProfilePage';
+import AboutPage from './components/AboutPage';
+import BlogPage from './components/BlogPage';
+import HomeBookingSection from './components/HomeBookingSection';
+import GallerySection from './components/GallerySection';
+import HomeBlogSection from './components/HomeBlogSection';
+import AdminPage from './components/AdminPage';
 import { AuthProvider } from './contexts/AuthContext';
 import { CartItem, MenuItem } from './types';
+
+interface LayoutProps {
+  children: React.ReactNode;
+  cartCount: number;
+  onOpenCart: () => void;
+  onOpenBooking: () => void;
+}
+
+const Layout: React.FC<LayoutProps> = ({ children, cartCount, onOpenCart, onOpenBooking }) => (
+  <>
+    <Header
+      cartCount={cartCount}
+      onOpenCart={onOpenCart}
+      onOpenBooking={onOpenBooking}
+    />
+    <main className="flex-grow pt-20">
+      {children}
+    </main>
+    <Footer />
+  </>
+);
 
 const App: React.FC = () => {
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
@@ -64,62 +91,85 @@ const App: React.FC = () => {
     setIsCartOpen(false);
   };
 
+  const cartCount = cartItems.reduce((acc, item) => acc + item.quantity, 0);
+  const handleOpenCart = () => setIsCartOpen(true);
+  const handleOpenBooking = () => setIsBookingOpen(true);
+
   // Page Components
   const Home = () => (
     <>
+      <Header
+        cartCount={cartCount}
+        onOpenCart={handleOpenCart}
+        onOpenBooking={handleOpenBooking}
+      />
       <Hero />
       <ServicesSection />
       <MenuSection onItemClick={openProductModal} />
+      <HomeBookingSection />
+      <GallerySection />
+      <HomeBlogSection />
+      <Footer />
     </>
-  );
-
-  const MenuPage = () => (
-    <div className="pt-20">
-      <MenuSection onItemClick={openProductModal} />
-    </div>
-  );
-  
-  const ServicesPage = () => (
-     <div className="pt-20">
-        <ServicesSection />
-         {/* Simple CTA for Services page */}
-         <div className="bg-primary py-16 text-center text-white">
-            <h2 className="text-3xl font-serif font-bold mb-4">Ready to Dine?</h2>
-            <button onClick={() => setIsBookingOpen(true)} className="bg-white text-primary px-8 py-3 rounded-full font-bold hover:bg-gray-100 transition-colors">Book A Table Now</button>
-         </div>
-     </div>
   );
 
   return (
     <AuthProvider>
       <Router>
         <div className="min-h-screen flex flex-col bg-gray-50 selection:bg-primary selection:text-white">
-          <Header
-            cartCount={cartItems.reduce((acc, item) => acc + item.quantity, 0)}
-            onOpenCart={() => setIsCartOpen(true)}
-            onOpenBooking={() => setIsBookingOpen(true)}
-          />
+          <Routes>
+            <Route path="/" element={<Home />} />
+            
+            <Route path="/menu" element={
+              <Layout cartCount={cartCount} onOpenCart={handleOpenCart} onOpenBooking={handleOpenBooking}>
+                <MenuSection onItemClick={openProductModal} />
+              </Layout>
+            } />
+            
+            <Route path="/services" element={
+              <Layout cartCount={cartCount} onOpenCart={handleOpenCart} onOpenBooking={handleOpenBooking}>
+                <ServicesSection />
+                 <div className="bg-primary py-16 text-center text-white">
+                    <h2 className="text-3xl font-serif font-bold mb-4">Ready to Dine?</h2>
+                    <button onClick={() => setIsBookingOpen(true)} className="bg-white text-primary px-8 py-3 rounded-full font-bold hover:bg-gray-100 transition-colors">Book A Table Now</button>
+                 </div>
+              </Layout>
+            } />
 
-          <main className="flex-grow">
-            <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/menu" element={<MenuPage />} />
-              <Route path="/services" element={<ServicesPage />} />
-              <Route path="/login" element={<LoginPage />} />
-              <Route path="/profile" element={<ProfilePage />} />
-              <Route 
-                path="/checkout" 
-                element={
-                  <CheckoutPage 
-                    cartItems={cartItems} 
-                    onPlaceOrder={handlePlaceOrder} 
-                  />
-                } 
-              />
-            </Routes>
-          </main>
+            <Route path="/about" element={
+              <Layout cartCount={cartCount} onOpenCart={handleOpenCart} onOpenBooking={handleOpenBooking}>
+                <AboutPage />
+              </Layout>
+            } />
 
-          <Footer />
+            <Route path="/blog" element={
+              <Layout cartCount={cartCount} onOpenCart={handleOpenCart} onOpenBooking={handleOpenBooking}>
+                <BlogPage />
+              </Layout>
+            } />
+
+            <Route path="/login" element={
+              <Layout cartCount={cartCount} onOpenCart={handleOpenCart} onOpenBooking={handleOpenBooking}>
+                <LoginPage />
+              </Layout>
+            } />
+
+            <Route path="/profile" element={
+              <Layout cartCount={cartCount} onOpenCart={handleOpenCart} onOpenBooking={handleOpenBooking}>
+                <ProfilePage />
+              </Layout>
+            } />
+
+            <Route path="/checkout" element={
+              <Layout cartCount={cartCount} onOpenCart={handleOpenCart} onOpenBooking={handleOpenBooking}>
+                 <CheckoutPage cartItems={cartItems} onPlaceOrder={handlePlaceOrder} />
+              </Layout>
+            } />
+
+            {/* Admin Route - No Layout/Header/Footer for full immersion */}
+            <Route path="/admin" element={<AdminPage />} />
+
+          </Routes>
 
           {/* Modals & Drawers */}
           <CartDrawer
