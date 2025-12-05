@@ -1,5 +1,6 @@
 import React from 'react';
-import { X, Trash2, ShoppingBag, Flame } from 'lucide-react';
+import { X, Trash2, ShoppingBag, Flame, FileText } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { CartItem } from '../types';
 
 interface CartDrawerProps {
@@ -8,7 +9,7 @@ interface CartDrawerProps {
   cartItems: CartItem[];
   onUpdateQuantity: (cartId: string, delta: number) => void;
   onRemoveItem: (cartId: string) => void;
-  onCheckout: () => void;
+  onCheckout?: () => void; // Optional now as we handle nav internally
 }
 
 const CartDrawer: React.FC<CartDrawerProps> = ({
@@ -17,11 +18,16 @@ const CartDrawer: React.FC<CartDrawerProps> = ({
   cartItems,
   onUpdateQuantity,
   onRemoveItem,
-  onCheckout,
 }) => {
+  const navigate = useNavigate();
   const subtotal = cartItems.reduce((sum, item) => sum + item.finalPrice * item.quantity, 0);
   const tax = subtotal * 0.08;
   const total = subtotal + tax;
+
+  const handleCheckoutClick = () => {
+    onClose();
+    navigate('/checkout');
+  };
 
   return (
     <>
@@ -84,6 +90,12 @@ const CartDrawer: React.FC<CartDrawerProps> = ({
                     {item.selectedAddons.length > 0 && (
                       <p>Addons: <span className="font-medium text-gray-700">{item.selectedAddons.map(a => a.name).join(', ')}</span></p>
                     )}
+                    {item.instructions && (
+                      <p className="flex items-start gap-1 mt-1 text-orange-700 bg-orange-50 p-1 rounded">
+                         <FileText size={10} className="mt-0.5 shrink-0" />
+                         <span className="italic">{item.instructions}</span>
+                      </p>
+                    )}
                   </div>
 
                   <div className="flex items-center justify-between">
@@ -127,10 +139,10 @@ const CartDrawer: React.FC<CartDrawerProps> = ({
               </div>
             </div>
             <button
-              onClick={onCheckout}
+              onClick={handleCheckoutClick}
               className="w-full py-4 bg-primary text-white rounded-xl font-bold text-lg hover:bg-amber-700 transition-colors shadow-lg shadow-amber-500/30"
             >
-              Checkout Now
+              Proceed to Checkout
             </button>
           </div>
         )}

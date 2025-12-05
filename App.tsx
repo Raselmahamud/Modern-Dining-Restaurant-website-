@@ -9,6 +9,10 @@ import Footer from './components/Footer';
 import AiWaiter from './components/AiWaiter';
 import ServicesSection from './components/ServicesSection';
 import ProductModal from './components/ProductModal';
+import CheckoutPage from './components/CheckoutPage';
+import LoginPage from './components/LoginPage';
+import ProfilePage from './components/ProfilePage';
+import { AuthProvider } from './contexts/AuthContext';
 import { CartItem, MenuItem } from './types';
 
 const App: React.FC = () => {
@@ -54,8 +58,8 @@ const App: React.FC = () => {
     setCartItems((prev) => prev.filter((item) => item.cartId !== cartId));
   };
 
-  const handleCheckout = () => {
-    alert('Order placed successfully! In a real app, this would lead to payment.');
+  const handlePlaceOrder = () => {
+    // Logic to clear cart after successful payment in CheckoutPage
     setCartItems([]);
     setIsCartOpen(false);
   };
@@ -87,50 +91,62 @@ const App: React.FC = () => {
   );
 
   return (
-    <Router>
-      <div className="min-h-screen flex flex-col bg-gray-50 selection:bg-primary selection:text-white">
-        <Header
-          cartCount={cartItems.reduce((acc, item) => acc + item.quantity, 0)}
-          onOpenCart={() => setIsCartOpen(true)}
-          onOpenBooking={() => setIsBookingOpen(true)}
-        />
+    <AuthProvider>
+      <Router>
+        <div className="min-h-screen flex flex-col bg-gray-50 selection:bg-primary selection:text-white">
+          <Header
+            cartCount={cartItems.reduce((acc, item) => acc + item.quantity, 0)}
+            onOpenCart={() => setIsCartOpen(true)}
+            onOpenBooking={() => setIsBookingOpen(true)}
+          />
 
-        <main className="flex-grow">
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/menu" element={<MenuPage />} />
-            <Route path="/services" element={<ServicesPage />} />
-          </Routes>
-        </main>
+          <main className="flex-grow">
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/menu" element={<MenuPage />} />
+              <Route path="/services" element={<ServicesPage />} />
+              <Route path="/login" element={<LoginPage />} />
+              <Route path="/profile" element={<ProfilePage />} />
+              <Route 
+                path="/checkout" 
+                element={
+                  <CheckoutPage 
+                    cartItems={cartItems} 
+                    onPlaceOrder={handlePlaceOrder} 
+                  />
+                } 
+              />
+            </Routes>
+          </main>
 
-        <Footer />
+          <Footer />
 
-        {/* Modals & Drawers */}
-        <CartDrawer
-          isOpen={isCartOpen}
-          onClose={() => setIsCartOpen(false)}
-          cartItems={cartItems}
-          onUpdateQuantity={updateQuantity}
-          onRemoveItem={removeItem}
-          onCheckout={handleCheckout}
-        />
+          {/* Modals & Drawers */}
+          <CartDrawer
+            isOpen={isCartOpen}
+            onClose={() => setIsCartOpen(false)}
+            cartItems={cartItems}
+            onUpdateQuantity={updateQuantity}
+            onRemoveItem={removeItem}
+          />
 
-        <ProductModal
-          item={selectedItem}
-          isOpen={isProductModalOpen}
-          onClose={() => setIsProductModalOpen(false)}
-          onAddToCart={addToCart}
-        />
+          <ProductModal
+            item={selectedItem}
+            isOpen={isProductModalOpen}
+            onClose={() => setIsProductModalOpen(false)}
+            onAddToCart={addToCart}
+          />
 
-        <BookingForm
-          isOpen={isBookingOpen}
-          onClose={() => setIsBookingOpen(false)}
-        />
+          <BookingForm
+            isOpen={isBookingOpen}
+            onClose={() => setIsBookingOpen(false)}
+          />
 
-        {/* AI Chatbot */}
-        <AiWaiter />
-      </div>
-    </Router>
+          {/* AI Chatbot */}
+          <AiWaiter />
+        </div>
+      </Router>
+    </AuthProvider>
   );
 };
 

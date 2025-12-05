@@ -39,6 +39,7 @@ export interface CartItem extends MenuItem {
   selectedSize?: SizeOption;
   selectedAddons: AddonOption[];
   selectedSpiceLevel?: string; // "Mild", "Medium", "Hot"
+  instructions?: string; // Special instructions
   
   finalPrice: number; // Price per unit including extras
 }
@@ -55,4 +56,21 @@ export interface BookingDetails {
 export interface ChatMessage {
   role: 'user' | 'model';
   text: string;
+}
+
+export interface User {
+  id: string;
+  name: string;
+  email: string;
+  phone?: string;
+  avatar?: string;
+  joinDate: string;
+}
+
+export interface Order {
+  id: string;
+  date: string;
+  items: string; // Summary of items
+  total: number;
+  status: 'Delivered' | 'Processing' | 'Cancelled' | 'Out for Delivery';
 }

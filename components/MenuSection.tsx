@@ -76,7 +76,7 @@ const MenuSection: React.FC<MenuSectionProps> = ({ onItemClick }) => {
                   className="w-full bg-gray-900 text-white py-3 px-4 rounded-xl flex items-center justify-center gap-2 hover:bg-primary transition-colors duration-300 font-medium mt-auto"
                 >
                   <Plus size={18} />
-                  Customize & Add
+                  Add
                 </button>
               </div>
             </div>

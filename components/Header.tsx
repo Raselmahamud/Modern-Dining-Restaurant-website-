@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { Menu, ShoppingBag, X, Phone, Calendar } from 'lucide-react';
-import { Link, useLocation } from 'react-router-dom';
+import { Menu, ShoppingBag, X, Phone, Calendar, User as UserIcon } from 'lucide-react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { useAuth } from '../contexts/AuthContext';
 
 interface HeaderProps {
   cartCount: number;
@@ -11,12 +12,23 @@ interface HeaderProps {
 const Header: React.FC<HeaderProps> = ({ cartCount, onOpenCart, onOpenBooking }) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
+  const { user } = useAuth();
 
   const navLinks = [
     { name: 'Home', path: '/' },
     { name: 'Menu', path: '/menu' },
     { name: 'Services', path: '/services' },
   ];
+
+  const handleProfileClick = () => {
+    if (user) {
+      navigate('/profile');
+    } else {
+      navigate('/login');
+    }
+    setIsMobileMenuOpen(false);
+  };
 
   return (
     <header className="fixed w-full top-0 z-50 transition-all duration-300 bg-white/90 backdrop-blur-md shadow-sm">
@@ -65,13 +77,34 @@ const Header: React.FC<HeaderProps> = ({ cartCount, onOpenCart, onOpenBooking })
                 </span>
               )}
             </button>
+            
+            {/* User Profile Button */}
+            {user ? (
+              <button 
+                onClick={() => navigate('/profile')}
+                className="flex items-center gap-2 pl-2"
+              >
+                <img 
+                  src={user.avatar} 
+                  alt="User" 
+                  className="w-8 h-8 rounded-full border border-gray-200 object-cover" 
+                />
+              </button>
+            ) : (
+              <button 
+                onClick={() => navigate('/login')}
+                className="px-4 py-2 bg-gray-900 text-white rounded-full text-sm font-bold hover:bg-primary transition-colors"
+              >
+                Login
+              </button>
+            )}
           </div>
 
           {/* Mobile Menu Button */}
-          <div className="md:hidden flex items-center">
+          <div className="md:hidden flex items-center gap-4">
              <button
               onClick={onOpenCart}
-              className="relative p-2 text-gray-700 mr-4"
+              className="relative p-2 text-gray-700"
             >
               <ShoppingBag size={24} />
               {cartCount > 0 && (
@@ -92,14 +125,41 @@ const Header: React.FC<HeaderProps> = ({ cartCount, onOpenCart, onOpenBooking })
 
       {/* Mobile Menu Dropdown */}
       {isMobileMenuOpen && (
-        <div className="md:hidden bg-white border-t border-gray-100">
-          <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+        <div className="md:hidden bg-white border-t border-gray-100 h-screen">
+          <div className="px-4 pt-4 pb-3 space-y-2">
+            
+            {/* Mobile User Profile Section */}
+            <div 
+              onClick={handleProfileClick}
+              className="flex items-center gap-4 p-4 mb-6 bg-gray-50 rounded-xl cursor-pointer"
+            >
+              {user ? (
+                <>
+                  <img src={user.avatar} alt={user.name} className="w-12 h-12 rounded-full object-cover" />
+                  <div>
+                    <p className="font-bold text-gray-900">{user.name}</p>
+                    <p className="text-xs text-gray-500">View Profile</p>
+                  </div>
+                </>
+              ) : (
+                <>
+                   <div className="w-12 h-12 rounded-full bg-gray-200 flex items-center justify-center text-gray-500">
+                     <UserIcon size={24} />
+                   </div>
+                   <div>
+                    <p className="font-bold text-gray-900">Guest User</p>
+                    <p className="text-xs text-primary font-bold">Login / Sign Up</p>
+                  </div>
+                </>
+              )}
+            </div>
+
             {navLinks.map((link) => (
               <Link
                 key={link.name}
                 to={link.path}
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-primary hover:bg-gray-50"
+                className="block px-3 py-3 rounded-lg text-lg font-medium text-gray-700 hover:text-primary hover:bg-orange-50"
               >
                 {link.name}
               </Link>
@@ -109,9 +169,9 @@ const Header: React.FC<HeaderProps> = ({ cartCount, onOpenCart, onOpenBooking })
                 onOpenBooking();
                 setIsMobileMenuOpen(false);
               }}
-              className="w-full text-left px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-primary hover:bg-gray-50 flex items-center gap-2"
+              className="w-full text-left px-3 py-3 rounded-lg text-lg font-medium text-gray-700 hover:text-primary hover:bg-orange-50 flex items-center gap-2"
             >
-              <Calendar size={18} />
+              <Calendar size={20} />
               Book Table
             </button>
           </div>

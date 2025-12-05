@@ -8,7 +8,8 @@ const COMMON_SIZES = [
 const CURRY_ADDONS = [
   { name: 'Extra Naan', price: 2.50 },
   { name: 'Jeera Rice Side', price: 3.00 },
-  { name: 'Raita', price: 1.50 }
+  { name: 'Raita', price: 1.50 },
+  { name: 'Papadum', price: 1.00 }
 ];
 
 const DRINK_SIZES = [
@@ -33,7 +34,8 @@ export const MENU_ITEMS: MenuItem[] = [
     ],
     addons: [
       { name: 'Extra Pani (Spicy Water)', price: 1.00 },
-      { name: 'Sweet Chutney Side', price: 0.50 }
+      { name: 'Sweet Chutney Side', price: 0.50 },
+      { name: 'Sev Topping', price: 0.50 }
     ]
   },
   {
@@ -46,7 +48,14 @@ export const MENU_ITEMS: MenuItem[] = [
     rating: 4.6,
     spicyLevel: 1,
     customizableSpiceLevel: true,
-    addons: [{ name: 'Mint Chutney', price: 0.50 }]
+    sizes: [
+        { name: 'Regular Plate', price: 0 },
+        { name: 'Jumbo Sharing Platter', price: 8.00 }
+    ],
+    addons: [
+        { name: 'Mint Chutney', price: 0.50 },
+        { name: 'Grilled Onions', price: 1.00 }
+    ]
   },
   {
     id: 's3',
@@ -58,7 +67,11 @@ export const MENU_ITEMS: MenuItem[] = [
     rating: 4.7,
     spicyLevel: 3,
     customizableSpiceLevel: true,
-    sizes: COMMON_SIZES
+    sizes: COMMON_SIZES,
+    addons: [
+        { name: 'Extra Lemon Wedges', price: 0 },
+        { name: 'Fried Chilies', price: 0.50 }
+    ]
   },
 
   // Mains
@@ -98,7 +111,8 @@ export const MENU_ITEMS: MenuItem[] = [
     rating: 4.8,
     spicyLevel: 0,
     sizes: COMMON_SIZES,
-    addons: CURRY_ADDONS
+    addons: CURRY_ADDONS,
+    customizableSpiceLevel: false
   },
   {
     id: 'm4',
@@ -116,7 +130,8 @@ export const MENU_ITEMS: MenuItem[] = [
     addons: [
       { name: 'Extra Salan', price: 1.50 },
       { name: 'Double Masala', price: 2.00 },
-      { name: 'Boiled Egg', price: 1.00 }
+      { name: 'Boiled Egg', price: 1.00 },
+      { name: 'Fried Onions', price: 1.00 }
     ],
     customizableSpiceLevel: true
   },
@@ -136,7 +151,8 @@ export const MENU_ITEMS: MenuItem[] = [
       { name: '4 Pieces', price: 5.00 }
     ],
     addons: [
-      { name: 'Vanilla Ice Cream Scoop', price: 2.50 }
+      { name: 'Vanilla Ice Cream Scoop', price: 2.50 },
+      { name: 'Pistachio Garnish', price: 0.50 }
     ]
   },
   {
@@ -151,6 +167,9 @@ export const MENU_ITEMS: MenuItem[] = [
     sizes: [
       { name: '2 Pieces', price: 0 },
       { name: '4 Pieces', price: 6.00 }
+    ],
+    addons: [
+        { name: 'Saffron Milk Shot', price: 1.50 }
     ]
   },
 
@@ -164,7 +183,11 @@ export const MENU_ITEMS: MenuItem[] = [
     image: 'https://picsum.photos/id/430/400/300',
     rating: 4.9,
     spicyLevel: 0,
-    sizes: DRINK_SIZES
+    sizes: DRINK_SIZES,
+    addons: [
+        { name: 'Extra Mango Chunks', price: 1.00 },
+        { name: 'Dry Fruit Topping', price: 1.50 }
+    ]
   },
   {
     id: 'b2',
@@ -180,7 +203,8 @@ export const MENU_ITEMS: MenuItem[] = [
         { name: 'Large Mug', price: 1.50 }
     ],
     addons: [
-        { name: 'Extra Ginger', price: 0.50 }
+        { name: 'Extra Ginger', price: 0.50 },
+        { name: 'Bun Maska Side', price: 2.50 }
     ]
   }
 ];
