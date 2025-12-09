@@ -22,14 +22,26 @@ let aiClient: GoogleGenAI | null = null;
 let chatSession: Chat | null = null;
 
 const getApiKey = (): string => {
+  // 1. Try Vite environment (Vercel standard)
   try {
-    // Check if process exists to avoid ReferenceError in browser
-    if (typeof process !== 'undefined' && process.env) {
-      return process.env.API_KEY || '';
+    // @ts-ignore
+    if (typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.VITE_API_KEY) {
+      // @ts-ignore
+      return import.meta.env.VITE_API_KEY;
     }
   } catch (e) {
     // Ignore error
   }
+
+  // 2. Try Standard Process Env (Node/React Scripts)
+  try {
+    if (typeof process !== 'undefined' && process.env) {
+      return process.env.API_KEY || process.env.REACT_APP_API_KEY || '';
+    }
+  } catch (e) {
+    // Ignore error
+  }
+
   return '';
 };
 
