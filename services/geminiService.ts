@@ -1,8 +1,17 @@
 import { GoogleGenAI, Chat } from "@google/genai";
 import { MENU_ITEMS } from '../constants';
 
+// Safely get API key or empty string to prevent crash
+const getApiKey = () => {
+  try {
+    return process.env.API_KEY;
+  } catch (e) {
+    return '';
+  }
+};
+
 // Initialize the API
-const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+const ai = new GoogleGenAI({ apiKey: getApiKey() });
 
 // System instruction to give the AI context about the restaurant
 const SYSTEM_INSTRUCTION = `
