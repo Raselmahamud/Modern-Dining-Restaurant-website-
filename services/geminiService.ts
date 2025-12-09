@@ -1,18 +1,6 @@
 import { GoogleGenAI, Chat } from "@google/genai";
 import { MENU_ITEMS } from '../constants';
 
-// Safely get API key or empty string to prevent crash
-const getApiKey = () => {
-  try {
-    return process.env.API_KEY;
-  } catch (e) {
-    return '';
-  }
-};
-
-// Initialize the API
-const ai = new GoogleGenAI({ apiKey: getApiKey() });
-
 // System instruction to give the AI context about the restaurant
 const SYSTEM_INSTRUCTION = `
 You are "SwaadBot", the intelligent virtual waiter and concierge for Swaad Restaurant.
@@ -30,11 +18,32 @@ Rules:
 5. Suggest food pairings (e.g., Lassi with spicy curries).
 `;
 
+let aiClient: GoogleGenAI | null = null;
 let chatSession: Chat | null = null;
+
+const getApiKey = (): string => {
+  try {
+    // Check if process exists to avoid ReferenceError in browser
+    if (typeof process !== 'undefined' && process.env) {
+      return process.env.API_KEY || '';
+    }
+  } catch (e) {
+    // Ignore error
+  }
+  return '';
+};
+
+// Lazy initialization of the AI client
+const getClient = (): GoogleGenAI => {
+  if (!aiClient) {
+    aiClient = new GoogleGenAI({ apiKey: getApiKey() });
+  }
+  return aiClient;
+};
 
 export const getChatSession = (): Chat => {
   if (!chatSession) {
-    chatSession = ai.chats.create({
+    chatSession = getClient().chats.create({
       model: 'gemini-2.5-flash',
       config: {
         systemInstruction: SYSTEM_INSTRUCTION,
@@ -51,6 +60,8 @@ export const sendMessageToGemini = async (message: string): Promise<string> => {
     return result.text || "I'm sorry, I couldn't process that right now.";
   } catch (error) {
     console.error("Gemini Error:", error);
+    // Reset session on error in case it's a stale state
+    chatSession = null;
     return "I'm having trouble connecting to the kitchen (AI service). Please try again later.";
   }
 };
